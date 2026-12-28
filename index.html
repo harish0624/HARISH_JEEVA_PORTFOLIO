@@ -15,6 +15,14 @@
     header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{text-decoration:none;font:600 14px var(--mono);letter-spacing:-.04em}.brand b{color:var(--green)}nav{display:flex;align-items:center;gap:30px}nav a,.nav-cta{font:12px var(--mono);text-decoration:none;color:var(--muted)}nav a:hover,.text-link:hover{color:var(--green)}.nav-cta{padding:10px 15px;border:1px solid var(--line);border-radius:3px;color:var(--ink)}
     .hero{padding:94px 0 80px;display:grid;grid-template-columns:1fr 330px;gap:64px;align-items:center}.eyebrow,.kicker{font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:22px;height:1px;background:var(--green)}h1,h2,h3,p{margin-top:0}h1{font:600 clamp(52px,8vw,88px)/.98 var(--display);letter-spacing:-.075em;margin:24px 0 22px;max-width:700px}h1 span{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.075em;color:var(--green)}.lead{font-size:18px;line-height:1.7;color:#555a53;max-width:570px;margin-bottom:30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{padding:13px 18px;text-decoration:none;font:12px var(--mono);border:1px solid var(--ink);border-radius:3px;transition:.2s}.button.primary{background:var(--green);color:white;border-color:var(--green)}.button:hover{transform:translateY(-2px)}.button.primary:hover{background:#1c4635}.button.secondary:hover{background:var(--white)}.portrait{position:relative;max-width:330px}.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.86);border-radius:2px;animation:portrait-drift 9s ease-in-out infinite alternate}
     @keyframes portrait-drift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+    @keyframes hero-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes portrait-arrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .hero>div:first-child>*{animation:hero-arrive .7s cubic-bezier(.2,.7,.2,1) both}.hero>div:first-child>*:nth-child(1){animation-delay:.05s}.hero>div:first-child>*:nth-child(2){animation-delay:.13s}.hero>div:first-child>*:nth-child(3){animation-delay:.21s}.hero>div:first-child>*:nth-child(4){animation-delay:.29s}.hero>div:first-child>*:nth-child(5){animation-delay:.37s}
+    .portrait img{animation:portrait-arrive .9s cubic-bezier(.2,.7,.2,1) both,portrait-drift 9s ease-in-out 1s infinite alternate}
+    .portrait-note{animation:note-drift 5s ease-in-out 1s infinite alternate}@keyframes note-drift{from{translate:0 0}to{translate:0 -4px}}
+    .scroll-progress{position:fixed;z-index:20;inset:0 auto auto 0;width:100%;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;pointer-events:none}
+    .project{will-change:transform}.work,.skill,.project{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .25s}.work:hover{transform:translateX(4px)}.skill:hover{background:rgba(255,255,255,.48)}
+    .scroll-reveal{transition-delay:var(--reveal-delay,0ms)}
     .scroll-reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.scroll-reveal.in-view{opacity:1;transform:translateY(0)}.portrait-note{position:absolute;bottom:-14px;left:-20px;background:var(--lime);padding:10px 14px;font:11px var(--mono);transform:rotate(-2deg)}
     .meta{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:68px}.meta-item{font:11px/1.7 var(--mono);text-transform:uppercase;color:var(--muted);letter-spacing:.04em}.meta-item strong{display:block;color:var(--ink);font-weight:500}
     section{padding:82px 0;border-top:1px solid var(--line)}.section-head{display:grid;grid-template-columns:220px 1fr;gap:28px;margin-bottom:42px}.section-index{font:11px var(--mono);letter-spacing:.1em;color:var(--green);text-transform:uppercase;padding-top:8px}.section-head h2{font:600 clamp(30px,4vw,48px)/1.08 var(--display);letter-spacing:-.055em;margin:0;max-width:640px}.section-head h2 em{font-family:var(--serif);font-weight:400}.about-copy{grid-column:2;max-width:690px;color:#555a53;font-size:17px}.about-copy p:last-child{margin-bottom:0}
@@ -24,10 +32,11 @@
     .education{display:grid;grid-template-columns:165px 1fr;gap:25px}.education-date{font:11px var(--mono);color:var(--muted)}.education h3{font:600 20px var(--display);margin:0 0 5px}.education p{font-size:14px;color:#62665f;margin:0}.end{padding:80px 0 92px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:end}.end h2{font:600 clamp(36px,6vw,65px)/1.02 var(--display);letter-spacing:-.06em;margin:12px 0 0}.end h2 em{font:italic 400 1em var(--serif);color:var(--green)}.contact-side{justify-self:end}.email{display:inline-block;font:600 17px var(--display);text-decoration:none;border-bottom:1px solid var(--green);padding-bottom:4px}.social{display:flex;gap:18px;margin-top:20px}.social a{font:11px var(--mono);color:var(--muted);text-decoration:none}.social a:hover{color:var(--green)}footer{border-top:1px solid var(--line);padding:18px 0 24px;display:flex;justify-content:space-between;color:var(--muted);font:10px var(--mono)}
     @media(max-width:760px){.wrap{width:min(100% - 36px,600px)}header{height:66px}nav{gap:14px}nav a:not(.nav-cta){display:none}.hero{padding:60px 0 56px;grid-template-columns:1fr;gap:38px}.portrait{width:min(75%,300px);justify-self:center}.meta{margin-top:45px;gap:20px}.section-head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}.about-copy{grid-column:1}.work{grid-template-columns:1fr;gap:7px}.work-type{text-align:left;padding:0}.projects{grid-template-columns:1fr}.project{min-height:220px}.skills{grid-template-columns:1fr 1fr}.end{grid-template-columns:1fr;padding:62px 0}.contact-side{justify-self:start}footer{gap:12px;flex-wrap:wrap}}
     @media(max-width:420px){.skills{grid-template-columns:1fr}h1{font-size:52px}.lead{font-size:16px}.meta{gap:15px}.meta-item{font-size:10px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.scroll-reveal{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.scroll-reveal{opacity:1;transform:none}.scroll-progress{display:none}}
   </style>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="wrap">
     <a class="brand" href="#top">HJ<span><b>/</b></span></a>
     <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#about">About</a><a class="nav-cta" href="Harish_Jeeva_Resume.pdf" target="_blank" rel="noopener">Resume &rarr;</a></nav>
@@ -66,17 +75,32 @@
       </section>
       <section>
         <div class="section-head"><div class="section-index">04 / Toolkit</div><h2>Tools I reach<br><em>for every day.</em></h2></div>
-        <div class="skills"><div class="skill"><h3>Analysis &amp; BI</h3><p>SQL &middot; Excel &middot; Power BI &middot; Data visualization &middot; KPI reporting</p></div><div class="skill"><h3>Data work</h3><p>Python &middot; pandas &middot; SQLAlchemy &middot; SQLite &middot; Data cleaning &middot; EDA</p></div><div class="skill"><h3>Machine learning</h3><p>PyTorch &middot; TensorFlow &middot; Computer vision &middot; Deep learning</p></div><div class="skill"><h3>Languages</h3><p>Python &middot; Java &middot; SQL</p></div><div class="skill"><h3>AI &amp; frameworks</h3><p>LangChain &middot; OpenAI &middot; Hugging Face &middot; Gemini &middot; Agentic AI</p></div><div class="skill"><h3>Workflow</h3><p>GitHub &rarr; VS Code &middot; Jupyter &middot; Google Colab</p></div></div>
+        <div class="skills"><div class="skill"><h3>Analysis &amp; BI</h3><p>SQL &middot; Excel &middot; Power BI &middot; Data visualization &middot; KPI reporting</p></div><div class="skill"><h3>Data work</h3><p>Python &middot; pandas &middot; SQLAlchemy &middot; SQLite &middot; Data cleaning &middot; EDA</p></div><div class="skill"><h3>Machine learning</h3><p>PyTorch &middot; TensorFlow &middot; Computer vision &middot; Deep learning</p></div><div class="skill"><h3>Languages</h3><p>Python &middot; Java &middot; SQL</p></div><div class="skill"><h3>AI &amp; frameworks</h3><p>LangChain &middot; OpenAI &middot; Hugging Face &middot; Gemini &middot; Agentic AI</p></div><div class="skill"><h3>Workflow</h3><p>GitHub &middot; VS Code &middot; Jupyter &middot; Google Colab</p></div></div>
       </section>
       <section>
         <div class="section-head"><div class="section-index">05 / Education &amp; community</div><h2>Building the<br><em>foundation.</em></h2></div>
         <div class="education"><div class="education-date">2024 &middot; 2028</div><div><h3>B.Tech in Artificial Intelligence and Data Science</h3><p>Rajalakshmi Engineering College, Chennai &middot; CGPA 8.05</p></div></div>
-        <div class="work-list" style="margin-top:30px"><article class="work"><div class="work-date">2025</div><div><h3>Smart India Hackathon &middot; Round 2</h3><div class="work-org">Team Code Krafters</div><p>Qualified for Round 2 of the national hackathon organized by the Government of India.</p></div><div class="work-type">Achievement</div></article><article class="work"><div class="work-date">2025 &copy; 2026</div><div><h3>Hackathons</h3><div class="work-org">Invente&#39;25 Hackinfinity &middot; SciComp V2.0</div><p>Participant at events organized by SSN College of Engineering and SIMATS Engineering College.</p></div><div class="work-type">Community</div></article></div>
+        <div class="work-list" style="margin-top:30px"><article class="work"><div class="work-date">2025</div><div><h3>Smart India Hackathon &middot; Round 2</h3><div class="work-org">Team Code Krafters</div><p>Qualified for Round 2 of the national hackathon organized by the Government of India.</p></div><div class="work-type">Achievement</div></article><article class="work"><div class="work-date">2025 &middot; 2026</div><div><h3>Hackathons</h3><div class="work-org">Invente&#39;25 Hackinfinity &middot; SciComp V2.0</div><p>Participant at events organized by SSN College of Engineering and SIMATS Engineering College.</p></div><div class="work-type">Community</div></article></div>
       </section>
-      <section class="end" id="contact"><div><div class="kicker">Have a good problem to solve.</div><h2>Let&#39;s make<br><em>something useful.</em></h2></div><div class="contact-side"><a class="email" href="mailto:harishjeeva505@gmail.com">harishjeeva505@gmail.com &middot;</a><div class="social"><a href="https://github.com/harish0624" target="_blank" rel="noopener">GitHub &rarr;</a><a href="https://www.linkedin.com/in/harish-jeeva-a41938331" target="_blank" rel="noopener">LinkedIn &rarr;</a><a href="Harish_Jeeva_Resume.pdf" target="_blank" rel="noopener">Resume PDF &rarr;</a></div></div></section>
+      <section class="end" id="contact"><div><div class="kicker">Have a good problem to solve.</div><h2>Let&#39;s make<br><em>something useful.</em></h2></div><div class="contact-side"><a class="email" href="mailto:harishjeeva505@gmail.com">harishjeeva505@gmail.com</a><div class="social"><a href="https://github.com/harish0624" target="_blank" rel="noopener">GitHub &rarr;</a><a href="https://www.linkedin.com/in/harish-jeeva-a41938331" target="_blank" rel="noopener">LinkedIn &rarr;</a><a href="Harish_Jeeva_Resume.pdf" target="_blank" rel="noopener">Resume PDF &rarr;</a></div></div></section>
     </div>
   </main>
   <script>
+    const progress = document.querySelector('.scroll-progress');
+    let scrollTick = false;
+    const updateProgress = () => {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${range > 0 ? window.scrollY / range : 0})`;
+      scrollTick = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!scrollTick) {
+        window.requestAnimationFrame(updateProgress);
+        scrollTick = true;
+      }
+    }, { passive: true });
+    updateProgress();
+
     const revealItems = document.querySelectorAll('.section-head, .work, .project, .skill, .education');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -86,7 +110,8 @@
         }
       });
     }, { threshold: 0.12 });
-    revealItems.forEach((item) => {
+    revealItems.forEach((item, index) => {
+      item.style.setProperty('--reveal-delay', `${(index % 4) * 65}ms`);
       item.classList.add('scroll-reveal');
       revealObserver.observe(item);
     });
